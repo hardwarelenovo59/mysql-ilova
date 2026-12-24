@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MySQL — oʻrganish ilovasi</title>
+<meta name="claude:search" content="Oʻzbek tilidagi MySQL oʻrganish ilovasi: darslar, SQL mashq maydoni, testlar va imtihon. Tungi va kunduzgi rejim, sozlamalar bor. An Uzbek-language MySQL course and quiz app.">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#17212b;--mut:#5d6b79;--line:#dbe2e8;--ac:#0b7285;--on:#fff;--ok:#2b8a3e;--no:#c92a2a;--code:#eef2f5;--fs:16px}
+:root[data-theme=dark]{--bg:#0f151b;--card:#18212a;--tx:#e6edf3;--mut:#93a3b3;--line:#2b3947;--ac:#3bc9db;--on:#062a30;--ok:#69db7c;--no:#ff8787;--code:#0b1117}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;max-width:760px;margin:auto}
+h1{font-size:1.3rem;margin:0}h2{font-size:1.15rem;margin:.3rem 0 .6rem}
+main{max-width:760px;margin:auto;padding:0 1rem 5.5rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:.75rem .2rem;font:inherit;font-size:.82rem}
+nav button.on{color:var(--ac);font-weight:700;box-shadow:inset 0 3px var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.7rem}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:9px;padding:.55rem .9rem;margin:.2rem .2rem 0 0;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.row{display:block;width:100%;text-align:left}
+pre{background:var(--code);padding:.7rem;border-radius:8px;overflow-x:auto;font-size:.85rem}
+textarea,select,input[type=text]{font:inherit;width:100%;background:var(--code);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+textarea{font-family:ui-monospace,monospace;min-height:7rem}
+table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{border:1px solid var(--line);padding:.3rem .5rem;text-align:left}
+.scroll{overflow-x:auto}.mut{color:var(--mut)}.ok{color:var(--ok)}.no{color:var(--no)}
+.btn.ok{border-color:var(--ok)}.btn.no{border-color:var(--no)}
+progress{width:100%;accent-color:var(--ac)}
+</style>
+</head>
+<body>
+<header><h1>🐬 MySQL</h1><button class="btn" id="tg" aria-label="Rejimni almashtirish">🌙</button></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/alasql@4.6.6/dist/alasql.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
