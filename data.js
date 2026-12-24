@@ -97,11 +97,22 @@ mysqldump -u root -p maktab > zaxira.sql
 mysql -u root -p maktab < zaxira.sql`,[
 ["Huquq berish buyrugʻi?","GRANT","GIVE","ALLOW","GRANT huquq beradi, REVOKE oladi."],
 ["Zaxira olish vositasi?","mysqldump","mysqlcopy","backup.exe","Bazani SQL faylga yozadi."],
-["SQL injection dan himoya?","Prepared statement","Uzun jadval nomi","LIMIT 1","Maʼlumot buyruqdan alohida yuboriladi."]]]
+["SQL injection dan himoya?","Prepared statement","Uzun jadval nomi","LIMIT 1","Maʼlumot buyruqdan alohida yuboriladi."]]],
+["CASE va IF shart operatorlari","CASE qiymatga qarab turli natija qaytaradi. IF sharti rost yoki yolgʻonligiga qarab ikki qiymatdan birini tanlaydi. CASE bir nechta shart uchun qulay.",`SELECT ism, ball, CASE WHEN ball >= 86 THEN 'Aʼlo' WHEN ball >= 71 THEN 'Yaxshi' WHEN ball >= 56 THEN 'Qoniqarli' ELSE 'Qayta tayyorlanish' END AS baho FROM talabalar;\nSELECT IF(ball >= 70, 'Oʻtdi', 'Oʻtmadi') AS holat FROM talabalar;`,[
+["CASE nima uchun ishlatiladi?","Shartga qarab qiymat qaytarish","Jadval yaratish","Qatorlarni oʻchirish","CASE WHEN ... THEN ... ELSE ... END shaklida yoziladi."],["IF sharti rost boʻlsa nima qaytaradi?","Ikkinchi argumentni","Uchinchi argumentni","Har doim NULL","IF(shart, rost_natija, yolgʻon_natija)."],["ELSE qachon ishlaydi?","Hech bir WHEN mos kelmaganda","Birinchi WHEN dan oldin","Har doim","ELSE qolgan holatni belgilaydi."]]],
+["Matn funksiyalari","UPPER katta harfga, LOWER kichik harfga oʻtkazadi. CONCAT matnlarni birlashtiradi, LENGTH bayt uzunligini, CHAR_LENGTH belgilar sonini qaytaradi. TRIM chetdagi boʻsh joylarni oladi, SUBSTRING qismni ajratadi, REPLACE matnni almashtiradi.",`SELECT UPPER(ism), LOWER(shahar), CONCAT(ism, ' — ', shahar), CHAR_LENGTH(ism) FROM talabalar;\nSELECT TRIM('  MySQL  '), SUBSTRING('Database', 1, 4), REPLACE('SQL darsi', 'darsi', 'kurs');`,[
+["Matnni katta harfga oʻtkazish?","UPPER()","LOWER()","TRIM()","UPPER satrdagi harflarni katta qiladi."],["Ikki matnni birlashtirish?","CONCAT()","COUNT()","JOIN()","CONCAT('Salom',' dunyo')."],["Matnning bir qismini olish?","SUBSTRING()","SUM()","ROUND()","SUBSTRING matnning bir qismini qaytaradi."]]],
+["Sana va vaqt funksiyalari","DATE sana, DATETIME sana-vaqt saqlaydi. CURRENT_DATE() bugungi sanani, NOW() joriy sana-vaqtni beradi. YEAR(), MONTH(), DAY() sananing qismlarini ajratadi. DATEDIFF() ikki sana orasidagi kunlarni hisoblaydi. DATE_ADD() va DATE_SUB() sana ustida vaqt oraligʻini qoʻshadi yoki ayiradi.",`SELECT CURRENT_DATE(), NOW();\nSELECT YEAR('2026-12-24') AS yil, MONTH('2026-12-24') AS oy, DAY('2026-12-24') AS kun, DATEDIFF('2026-12-24', '2026-12-01') AS kun_farqi;\nSELECT DATE_ADD('2026-12-24', INTERVAL 7 DAY);`,[
+["Hozirgi sana va vaqt?","NOW()","YEAR()","DATEDIFF()","NOW joriy sana va vaqtni qaytaradi."],["Sanadan yilni ajratish?","YEAR()","MONTH()","DAY()","YEAR(sana) yil qismini beradi."],["Ikki sana orasidagi kunlar farqi?","DATEDIFF()","DATE_ADD()","CURRENT_DATE()","DATEDIFF ikki sana orasidagi kunlarni hisoblaydi."]]],
+["Normalizatsiya va bogʻlanishlar","Normalizatsiya maʼlumot takrorlanishini kamaytirib, yangilashdagi xatolarni oldini oladi. 1NF: har katakda bitta qiymat. 2NF: kalit boʻlmagan ustunlar birlamchi kalitning butun qismiga bogʻliq. 3NF: kalit boʻlmagan ustun boshqa kalit boʻlmagan ustunga bogʻliq emas. Many-to-many munosabatda oraliq jadval ishlatiladi.",`CREATE TABLE student_phones (id INT PRIMARY KEY AUTO_INCREMENT, student_id INT NOT NULL, phone VARCHAR(20) NOT NULL, FOREIGN KEY (student_id) REFERENCES talabalar(id));\nCREATE TABLE courses (id INT PRIMARY KEY AUTO_INCREMENT, course_name VARCHAR(100) NOT NULL);\nCREATE TABLE student_courses (student_id INT, course_id INT, PRIMARY KEY (student_id, course_id), FOREIGN KEY (student_id) REFERENCES talabalar(id), FOREIGN KEY (course_id) REFERENCES courses(id));`,[
+["1NF talabi qaysi?","Har katakda bitta qiymat boʻlishi","Barcha ustunlar matn boʻlishi","Jadvalda faqat bitta qator","Har bir katakda atomar qiymat saqlanadi."],["Many-to-many uchun nima kerak?","Oraliq bogʻlovchi jadval","Faqat bitta ustun","VIEW","Oraliq jadval ikki jadval kalitlarini bogʻlaydi."],["Normalizatsiyaning asosiy maqsadi?","Takrorlanish va yangilash anomaliyalarini kamaytirish","Soʻrovni ranglash","Barcha jadvallarni birlashtirish","Maʼlumotlar yaxlitligini yaxshilaydi."]]]
+
 ];
 const SEED=[
 "CREATE TABLE talabalar (id INT AUTO_INCREMENT PRIMARY KEY, ism VARCHAR(50), yosh INT, shahar VARCHAR(30), ball INT)",
-"INSERT INTO talabalar (ism,yosh,shahar,ball) VALUES ('Aziz',20,'Toshkent',78),('Lola',22,'Samarqand',91),('Bekzod',19,'Toshkent',65),('Madina',21,'Buxoro',88),('Anvar',23,'Samarqand',72)"];
+"INSERT INTO talabalar (ism,yosh,shahar,ball) VALUES ('Aziz',20,'Toshkent',78),('Lola',22,'Samarqand',91),('Bekzod',19,'Toshkent',65),('Madina',21,'Buxoro',88),('Anvar',23,'Samarqand',72)",
+"CREATE TABLE baholar (id INT PRIMARY KEY, talaba_id INT, fan VARCHAR(30), ball INT)",
+"INSERT INTO baholar VALUES (1,1,'Matematika',85),(2,1,'Informatika',92),(3,2,'Matematika',95),(4,3,'Informatika',68),(5,4,'Matematika',89),(6,5,'Informatika',77)"];
 // [topshiriq, namunaviy yechim, tartib muhimmi]
 const T=[
 ["Barcha talabalarni chiqaring.","SELECT * FROM talabalar"],
@@ -110,4 +121,12 @@ const T=[
 ["Eng yuqori balli 3 talabaning ismini kamayish tartibida chiqaring.","SELECT ism FROM talabalar ORDER BY ball DESC LIMIT 3",1],
 ["Ismi A bilan boshlanadiganlarning barcha maʼlumotini chiqaring.","SELECT * FROM talabalar WHERE ism LIKE 'A%'"],
 ["Har bir shahar va undagi talabalar sonini chiqaring.","SELECT shahar, COUNT(*) AS soni FROM talabalar GROUP BY shahar"],
-["Bali oʻrtachadan yuqori talabalarning ismini chiqaring.","SELECT ism FROM talabalar WHERE ball > (SELECT AVG(ball) FROM talabalar)"]];
+["Bali oʻrtachadan yuqori talabalarning ismini chiqaring.","SELECT ism FROM talabalar WHERE ball > (SELECT AVG(ball) FROM talabalar)"],
+["Talabalar va baholarni INNER JOIN bilan bogʻlab, ism, fan va ballni chiqaring.","SELECT t.ism, b.fan, b.ball FROM talabalar t INNER JOIN baholar b ON t.id=b.talaba_id"],
+["Barcha talabalarni va mavjud baholarini LEFT JOIN bilan chiqaring.","SELECT t.ism, b.fan, b.ball FROM talabalar t LEFT JOIN baholar b ON t.id=b.talaba_id"],
+["Har bir talabaning baholari oʻrtachasini ism bilan chiqaring.","SELECT t.ism, AVG(b.ball) AS ortacha FROM talabalar t INNER JOIN baholar b ON t.id=b.talaba_id GROUP BY t.id, t.ism"],
+["Matematika fanidan 80 dan yuqori baho olgan talabalarni toping.","SELECT t.ism, b.ball FROM talabalar t JOIN baholar b ON t.id=b.talaba_id WHERE b.fan='Matematika' AND b.ball>80"],
+["CASE yordamida balliga qarab oʻtgan yoki oʻtmagan holatini chiqaring.","SELECT ism, CASE WHEN ball>=70 THEN 'Oʻtdi' ELSE 'Oʻtmadi' END AS holat FROM talabalar"],
+["Talabalar ismini UPPER funksiyasi bilan katta harfda chiqaring.","SELECT UPPER(ism) AS ism FROM talabalar"],
+["Ism va shaharni CONCAT yordamida bitta ustunda birlashtiring.","SELECT CONCAT(ism, ' - ', shahar) AS malumot FROM talabalar"],
+["Har bir shahar boʻyicha talabalar sonini hisoblang.","SELECT shahar, COUNT(*) AS soni FROM talabalar GROUP BY shahar"]];

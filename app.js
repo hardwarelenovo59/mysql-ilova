@@ -48,9 +48,9 @@ const norm=(r,ord)=>{const a=r.map(o=>JSON.stringify(Object.values(o)));return J
 function lab(){
   if(!window.alasql){card('<p class="no">SQL dvigateli yuklanmadi. Internetni tekshirib, sahifani yangilang.</p>');return}
   if(!db)reset();
-  const d=card(`<h2>Mashq maydoni</h2><p class="mut">Bu haqiqiy MySQL server emas, brauzerdagi SQL taqlidi. Ayrim MySQL buyruqlari ishlamasligi mumkin.<br>Jadval: <b>talabalar</b> (id, ism, yosh, shahar, ball)</p>
+  const d=card(`<h2>Mashq maydoni</h2><p class="mut">Bu haqiqiy MySQL server emas, brauzerdagi SQL taqlidi. Ayrim MySQL buyruqlari ishlamasligi mumkin.<br>Jadvallar: <b>talabalar</b> (id, ism, yosh, shahar, ball) va <b>baholar</b> (id, talaba_id, fan, ball). JOIN mashqlari uchun baholar jadvali ham tayyor.</p>
   <label for="tk">Topshiriq</label><select id="tk">${T.map((t,i)=>`<option value="${i}">${S.tasks[i]?'✅ ':''}${i+1}. ${t[0]}</option>`).join('')}</select>
-  <p><b>${T[task][0]}</b></p><textarea id="q" spellcheck="false" aria-label="SQL soʻrov">${esc(sql)}</textarea>`),out=document.createElement('div');
+  <p class="mut">${Object.keys(S.tasks).filter(k=>S.tasks[k]).length} / ${T.length} mashq bajarildi</p><p><b>${T[task][0]}</b></p><textarea id="q" spellcheck="false" aria-label="SQL soʻrov">${esc(sql)}</textarea>`),out=document.createElement('div');
   $('#tk').value=task;$('#tk').onchange=e=>{task=+e.target.value;render()};
   $('#q').oninput=e=>sql=e.target.value;
   const exec=check=>{
