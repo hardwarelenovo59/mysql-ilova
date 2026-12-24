@@ -108,6 +108,123 @@ mysql -u root -p maktab < zaxira.sql`,[
 ["1NF talabi qaysi?","Har katakda bitta qiymat boʻlishi","Barcha ustunlar matn boʻlishi","Jadvalda faqat bitta qator","Har bir katakda atomar qiymat saqlanadi."],["Many-to-many uchun nima kerak?","Oraliq bogʻlovchi jadval","Faqat bitta ustun","VIEW","Oraliq jadval ikki jadval kalitlarini bogʻlaydi."],["Normalizatsiyaning asosiy maqsadi?","Takrorlanish va yangilash anomaliyalarini kamaytirish","Soʻrovni ranglash","Barcha jadvallarni birlashtirish","Maʼlumotlar yaxlitligini yaxshilaydi."]]]
 
 ];
+
+// Qo‘shimcha taqdimotlar asosida kiritilgan darslar
+L.push(...[
+  [
+    "Relyatsion algebra va relyatsion hisoblash",
+    "Relyatsion algebra jadvallar ustida bajariladigan amallarni ko‘rsatadi: σ — qatorlarni tanlash, π — ustunlarni ajratish, ⋈ — jadvallarni ulash, ∪ — birlashtirish, ∩ — kesishma, − — ayirma, × — Dekart ko‘paytma. Relyatsion hisoblash esa kerakli natijani mantiqiy shart bilan ifodalaydi: {t | P(t)}. Algebra protsedurali, hisoblash deklarativ yondashuvdir.",
+    "-- 101-guruh talabalarini tanlash (σ)\nSELECT * FROM talabalar WHERE id IN (1, 3);\n\n-- Faqat ism va guruh atributlarini proyeksiya qilish (π)\nSELECT DISTINCT ism, shahar FROM talabalar;\n\n-- Talabalar va baholarni birlashtirish (⋈)\nSELECT t.ism, b.fan, b.ball\nFROM talabalar t JOIN baholar b ON b.talaba_id = t.id;\n\n-- \"Ball 80 dan yuqori\" sharti — hisoblashdagi predikatga misol\nSELECT ism FROM talabalar WHERE ball > 80;",
+    [
+      [
+        "σ (tanlash) amali nimani ajratadi?",
+        "Shartga mos qatorlarni",
+        "Faqat ustunlarni",
+        "Jadval nomini",
+        "Tanlash amali gorizontal filtrga o‘xshaydi."
+      ],
+      [
+        "π (proyeksiya) nimani ajratadi?",
+        "Kerakli ustunlarni",
+        "Faqat qatorlarni",
+        "Bazalarni",
+        "SQL dagi SELECT ustunlar ro‘yxati proyeksiyaga mos keladi."
+      ],
+      [
+        "Relyatsion hisoblash qanday yondashuv?",
+        "Deklarativ — nima kerakligini bildiradi",
+        "Protsedurali — qadamlarni buyuradi",
+        "Faqat fizik saqlash",
+        "Natija sharti mantiqiy formula bilan ifodalanadi."
+      ]
+    ]
+  ],
+  [
+    "Ma’lumotlar bazasi modellari va ER-model",
+    "Ma’lumotlar modeli ma’lumotlarning tuzilishi, ular ustidagi amallar va yaxlitlik qoidalarini belgilaydi. Asosiy modellar: iyerarxik (daraxt), tarmoq (graf), relyatsion (jadvallar), obyektli. ER-model predmet sohasini mohiyat (entity), atribut (attribute) va aloqa (relationship) orqali tasvirlaydi. Aloqalar 1:1, 1:N yoki M:N bo‘lishi mumkin. M:N aloqa alohida bog‘lovchi jadval bilan amalga oshiriladi.",
+    "-- 1:N: guruh_id tashqi kalit sifatida TALABA jadvalida turadi\nCREATE TABLE guruhlar (\n  id INT PRIMARY KEY,\n  nomi VARCHAR(50) NOT NULL\n);\n\nCREATE TABLE talabalar_er (\n  id INT PRIMARY KEY,\n  ism VARCHAR(80) NOT NULL,\n  guruh_id INT,\n  FOREIGN KEY (guruh_id) REFERENCES guruhlar(id)\n);\n\n-- M:N: bog‘lovchi jadval\nCREATE TABLE talaba_kurs (\n  talaba_id INT,\n  kurs_id INT,\n  PRIMARY KEY (talaba_id, kurs_id)\n);",
+    [
+      [
+        "ER-modelning uch asosiy elementi qaysilar?",
+        "Mohiyat, atribut, aloqa",
+        "Qator, fayl, indeks",
+        "Server, mijoz, tarmoq",
+        "ER — predmet sohasining konseptual modeli."
+      ],
+      [
+        "1:N aloqada tashqi kalit odatda qayerda bo‘ladi?",
+        "N tomon jadvalida",
+        "1 tomon jadvalida",
+        "Har doim alohida serverda",
+        "Ko‘p tomon bir tomondagi yozuvga murojaat qiladi."
+      ],
+      [
+        "M:N aloqani jadvallarda qanday ifodalaymiz?",
+        "Bog‘lovchi jadval orqali",
+        "Bitta matn ustunida",
+        "Faqat VIEW orqali",
+        "Bog‘lovchi jadval ikkala tomondagi kalitlarni saqlaydi."
+      ]
+    ]
+  ],
+  [
+    "Ma’lumotlar bazasi arxitekturasi",
+    "ANSI/SPARC uch bosqichli arxitektura uch darajadan iborat: tashqi (foydalanuvchi ko‘rinishlari), konseptual (butun bazaning mantiqiy tuzilishi) va ichki (fizik saqlash). Tashqi darajada CREATE VIEW orqali kerakli ustunlar ko‘rsatiladi. Mantiqiy mustaqillik konseptual tuzilma o‘zgarsa ham tashqi ko‘rinishlarni saqlashga, fizik mustaqillik esa indeks yoki disk tuzilmasi o‘zgarsa ham mantiqiy sxemani saqlashga yordam beradi.",
+    "-- Tashqi daraja: foydalanuvchi uchun ko‘rinish\nCREATE VIEW talabalar_korinish AS\nSELECT id, ism, shahar FROM talabalar;\n\n-- Konseptual daraja: jadvallar va cheklovlar\nCREATE TABLE misol (\n  id INT PRIMARY KEY,\n  nomi VARCHAR(100) NOT NULL\n);\n\n-- Ichki daraja: qidiruvni tezlashtiruvchi indeks\nCREATE INDEX idx_talabalar_ism ON talabalar(ism);",
+    [
+      [
+        "ANSI/SPARC arxitekturasidagi darajalar qaysilar?",
+        "Tashqi, konseptual, ichki",
+        "Mijoz, server, internet",
+        "Kirish, chiqish, saqlash",
+        "Ular ma’lumotni turli abstraksiya darajasida tasvirlaydi."
+      ],
+      [
+        "CREATE VIEW qaysi darajaga mos?",
+        "Tashqi daraja",
+        "Ichki daraja",
+        "Fizik disk",
+        "VIEW foydalanuvchiga kerakli ko‘rinishni beradi."
+      ],
+      [
+        "Indeks qo‘shish odatda qaysi mustaqillik bilan bog‘liq?",
+        "Fizik ma’lumotlar mustaqilligi",
+        "Mantiqiy ma’lumotlar mustaqilligi",
+        "Atribut mustaqilligi",
+        "Indeks saqlash va qidiruv usuliga tegishli."
+      ]
+    ]
+  ],
+  [
+    "MBni rejalashtirish, loyihalash va administratorlash",
+    "Ma’lumotlar bazasining hayotiy sikli rejalashtirish, talablarni yig‘ish, loyihalash, amalga oshirish, testlash va foydalanish bosqichlarini qamrab oladi. Loyihalashda ER-model, jadvallar, PK/FK, normalizatsiya va indekslar belgilanadi. Administrator (DBA) foydalanuvchi huquqlari, zaxira nusxa, tiklash, monitoring va xavfsizlik uchun javob beradi. ACID: atomarlik, muvofiqlik, izolyatsiya va mustahkamlik.",
+    "-- Minimal huquq tamoyili: foydalanuvchiga faqat zarur ruxsatlar\nCREATE USER 'oqituvchi'@'localhost' IDENTIFIED BY 'Kuchli_parol_123';\nGRANT SELECT ON maktab.* TO 'oqituvchi'@'localhost';\nREVOKE SELECT ON maktab.* FROM 'oqituvchi'@'localhost';\n\n-- Tranzaksiya namunasi (InnoDB)\nSTART TRANSACTION;\nUPDATE hisoblar SET summa = summa - 100 WHERE id = 1;\nUPDATE hisoblar SET summa = summa + 100 WHERE id = 2;\nCOMMIT;\n\n-- Terminalda zaxira nusxa olish:\n-- mysqldump -u root -p maktab > maktab_backup.sql",
+    [
+      [
+        "MB administratorining asosiy vazifasi qaysi?",
+        "Xavfsizlik, huquqlar, zaxira va monitoring",
+        "Faqat sayt dizayni",
+        "Faqat ma’lumot kiritish",
+        "DBA bazaning ishonchli va xavfsiz ishlashini ta’minlaydi."
+      ],
+      [
+        "SQL da huquq berish buyrug‘i?",
+        "GRANT",
+        "REVOKE",
+        "ROLLBACK",
+        "GRANT foydalanuvchiga imtiyoz beradi."
+      ],
+      [
+        "ACID dagi A nimani anglatadi?",
+        "Atomarlik",
+        "Avtomatlashtirish",
+        "Atribut",
+        "Tranzaksiya to‘liq bajariladi yoki umuman bajarilmaydi."
+      ]
+    ]
+  ]
+]);
+
 const SEED=[
 "CREATE TABLE talabalar (id INT AUTO_INCREMENT PRIMARY KEY, ism VARCHAR(50), yosh INT, shahar VARCHAR(30), ball INT)",
 "INSERT INTO talabalar (ism,yosh,shahar,ball) VALUES ('Aziz',20,'Toshkent',78),('Lola',22,'Samarqand',91),('Bekzod',19,'Toshkent',65),('Madina',21,'Buxoro',88),('Anvar',23,'Samarqand',72)",
@@ -130,3 +247,40 @@ const T=[
 ["Talabalar ismini UPPER funksiyasi bilan katta harfda chiqaring.","SELECT UPPER(ism) AS ism FROM talabalar"],
 ["Ism va shaharni CONCAT yordamida bitta ustunda birlashtiring.","SELECT CONCAT(ism, ' - ', shahar) AS malumot FROM talabalar"],
 ["Har bir shahar boʻyicha talabalar sonini hisoblang.","SELECT shahar, COUNT(*) AS soni FROM talabalar GROUP BY shahar"]];
+
+// Qo‘shimcha mavzular bo‘yicha amaliy SELECT mashqlari
+T.push(...[
+  [
+    "Relyatsion algebra: faqat Toshkentdagi talabalar ismini chiqaring.",
+    "SELECT ism FROM talabalar WHERE shahar='Toshkent'"
+  ],
+  [
+    "Relyatsion algebra: talabalar va baholarni ulab, ism, fan va ballni chiqaring.",
+    "SELECT t.ism, b.fan, b.ball FROM talabalar t JOIN baholar b ON b.talaba_id=t.id"
+  ],
+  [
+    "ER-model: 80 dan yuqori ball olgan talabalar va fanlarini chiqaring.",
+    "SELECT t.ism, b.fan, b.ball FROM talabalar t JOIN baholar b ON b.talaba_id=t.id WHERE b.ball>80"
+  ],
+  [
+    "Loyihalash: har bir shahar bo‘yicha talabalar sonini hisoblang.",
+    "SELECT shahar, COUNT(*) AS soni FROM talabalar GROUP BY shahar"
+  ],
+  [
+    "Administratorlik: 70 yoki undan yuqori ball olgan talabalarni VIEW uchun tanlov so‘rovi bilan chiqaring.",
+    "SELECT id, ism, ball FROM talabalar WHERE ball>=70"
+  ],
+  [
+    "ER-model: har bir talabaning baholari sonini ko‘rsating.",
+    "SELECT t.ism, COUNT(b.id) AS baholar_soni FROM talabalar t LEFT JOIN baholar b ON b.talaba_id=t.id GROUP BY t.id, t.ism"
+  ],
+  [
+    "Arxitektura: tashqi ko‘rinishda faqat ism va shaharni chiqaradigan SELECT yozing.",
+    "SELECT ism, shahar FROM talabalar"
+  ],
+  [
+    "Normalizatsiya: takrorlanmas shaharlar ro‘yxatini chiqaring.",
+    "SELECT DISTINCT shahar FROM talabalar"
+  ]
+]);
+

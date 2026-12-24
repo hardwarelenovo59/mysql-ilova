@@ -103,7 +103,7 @@ function set(){
   const d=card(`<h2>Sozlamalar</h2>
   <p><label for="th">Rejim</label><select id="th"><option value="auto">Qurilmaga mos</option><option value="light">Kunduzgi</option><option value="dark">Tungi</option></select></p>
   <p><label for="fsz">Shrift oʻlchami</label><select id="fsz"><option value="14">Kichik</option><option value="16">Oʻrta</option><option value="19">Katta</option></select></p>
-  <p><label for="cnt">Imtihon savollari soni</label><select id="cnt"><option>10</option><option>20</option><option>30</option><option>42</option></select></p>
+  <p><label for="cnt">Imtihon savollari soni</label><select id="cnt"><option>10</option><option>20</option><option>30</option><option>42</option><option>54</option><option>60</option><option>66</option></select></p>
   <p><label><input type="checkbox" id="tmr"> Imtihonda vaqt cheklovi (har savolga 30 soniya)</label></p>`);
   const bind=(id,k,num)=>{const e=$(id);e.value=S[k];e.onchange=()=>{S[k]=num?+e.value:e.value;save();look()}};
   bind('#th','theme');bind('#fsz','fs',1);bind('#cnt','n',1);
